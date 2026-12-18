@@ -2,11 +2,15 @@
 // Sequelize connection to PostgreSQL (Neon)
 // ---------------------------------------------------------------------------
 import { Sequelize } from 'sequelize'
+// Import the driver explicitly: Sequelize normally loads it with a dynamic require(),
+// which bundlers like Vercel's can't see, causing "Please install pg package manually".
+import pg from 'pg'
 import { config } from './env.js'
 import { logger } from '../utils/logger.js'
 
 export const sequelize = new Sequelize(config.databaseUrl, {
   dialect: 'postgres',
+  dialectModule: pg,
   // Log SQL only when explicitly asked for (DEBUG_SQL=true)
   logging: process.env.DEBUG_SQL === 'true' ? (sql) => logger.debug(sql) : false,
   dialectOptions: config.dbSsl
