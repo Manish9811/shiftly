@@ -1,0 +1,38 @@
+{
+  "name": "shiftly-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express + PostgreSQL (Sequelize) API for the Shiftly workforce app",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "nodemon --watch server.js",
+    "start": "node server.js",
+    "db:migrate": "node scripts/migrate.js up",
+    "db:migrate:status": "node scripts/migrate.js status",
+    "db:migrate:undo": "node scripts/migrate.js down",
+    "db:seed": "node seeders/demoSeeder.js",
+    "db:check": "node scripts/check-db.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "sequelize": "^6.37.8",
+    "umzug": "^3.8.3",
+    "zod": "^4.6.7"
+  }
+}
